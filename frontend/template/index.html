@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Weather Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Indian Weather Prediction</h1>
+        <p>Enter weather details to predict weather.</p>
+
+        <form action="/predict" method="POST">
+            <label>Average Temperature (°C)</label>
+            <input type="number" step="any" name="tavg" required>
+
+            <label>Minimum Temperature (°C)</label>
+            <input type="number" step="any" name="tmin" required>
+
+            <label>Maximum Temperature (°C)</label>
+            <input type="number" step="any" name="tmax" required>
+
+            <label>Precipitation (mm)</label>
+            <input type="number" step="any" name="prcp" required>
+
+            <button type="submit">Predict Weather</button>
+        </form>
+
+        {% if submitted %}
+        <div class="results">
+            <h2>Prediction Results</h2>
+            <p>Linear Regression Output: {{ linear_prediction }}</p>
+            <p>Logistic Regression Class: {{ logistic_prediction }}</p>
+
+            {% if probabilities %}
+            <h3>Classification Probabilities</h3>
+            {% for label, probability in probabilities.items() %}
+            <p>Class {{ label }}: {{ probability }}%</p>
+            {% endfor %}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
